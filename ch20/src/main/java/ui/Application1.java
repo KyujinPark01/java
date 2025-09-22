@@ -42,8 +42,8 @@ public class Application1 {
             try {
                 if (!userService.isLoggedIn()) {
                     System.out.println("\n===== 수강신청 프로그램 (로그인 필요) =====");
-                    System.out.println("1. 로그인");
-                    System.out.println("2. 회원 가입");
+                    System.out.println("1. 로그인"); 
+                    System.out.println("2. 회원 가입"); 
                     System.out.println("9. 프로그램 종료");
 
                     System.out.print("메뉴 선택: ");
@@ -51,8 +51,8 @@ public class Application1 {
                     sc.nextLine();
 
                     switch (choice) {
-                        case 1 -> doLogin();        // userService.login(...) 호출
-                        case 2 -> registerUser();   // userService.save(...)
+                        case 1 -> doLogin(); //로그인
+                        case 2 -> registerUser(); //회원가입입
                         case 9 -> {
                             System.out.println("종료");
                             return;
@@ -63,7 +63,7 @@ public class Application1 {
                     User user = userService.getLoggedInUser();
                     System.out.println("\n===== 수강신청 프로그램 =====");
                     System.out.println("현재 사용자: " + user.getName() + " (" + user.getRole() + ")");
-                    if (user.getRole() == Role.STUDENT) {
+                    if (user.getRole() == Role.STUDENT) { 
                         User user1 = userService.getLoggedInUser();
                         System.out.println("현재 사용자: " + user.getName());
                         System.out.println("1. 회원 정보 수정");
@@ -85,29 +85,7 @@ public class Application1 {
                             case 4 -> applyForLecture();         // 수강 신청
                             case 5 -> showMyEnrollments();       // 수강 신청 내역 조회
                             case 6 -> cancelEnrollment();        // 수강 취소
-                            case 7 -> logout();
-                            case 8 -> {
-                                System.out.println("종료");
-                                return;
-                            }
-                            default -> System.out.println("잘못된 입력입니다.");
-                        }
-                    } else {
-                        System.out.println("====관리자 페이지 입니다.====");
-                        System.out.println("1. 강의 등록");
-                        System.out.println("2. 강의 수정");
-                        System.out.println("3. 강의 조회");
-                        System.out.println("4. 강의 삭제");
-                        System.out.println("5. 로그아웃");
-                        System.out.println("6. 종료");
-
-                        System.out.print("메뉴 선택: ");
-                        int choice = sc.nextInt();
-                        switch (choice) {
-                            case 1 -> registerLecture();
-                            case 2 -> modifyLecture();
-                            case 3 -> showAllLectures();
-                            case 4 -> deleteLecture();
+                            case 7 -> logout(제
                             case 5 -> logout();
                             case 6 -> {
                                 System.out.println("종료");
@@ -133,7 +111,7 @@ public class Application1 {
             return;
         }
 
-        userService.logout(); // UserService의 세션 초기화
+        userService.logout();
         System.out.println("로그아웃이 완료되었습니다.");
     }
 
@@ -203,7 +181,7 @@ public class Application1 {
         int capacity = capacityInput.isEmpty() ? existingLecture.getCapacity() : Integer.parseInt(capacityInput);
 
         Lecture updatedLecture = new Lecture(classroom, name, major, capacity, existingLecture.getCreatedAt());
-        updatedLecture.setId(existingLecture.getId()); // ID 유지
+        updatedLecture.setId(existingLecture.getId()); 
 
         lectureService.updateLecture(updatedLecture, updatedLecture.getId());
         System.out.println("강의 정보 수정 완료: " + updatedLecture.getName());
@@ -303,7 +281,7 @@ public class Application1 {
             System.out.print("수정할 회원 이메일 입력: ");
             String email = sc.nextLine();
 
-            User existingUser = userService.findMyInfo(email); // 기존 사용자 조회
+            User existingUser = userService.findMyInfo(email);
             if (existingUser == null) {
                 System.out.println("해당 회원을 찾을 수 없습니다.");
                 return;
@@ -312,7 +290,6 @@ public class Application1 {
             System.out.print("현재 비밀번호 확인: ");
             String currentPassword = sc.nextLine();
 
-// 필드별 입력 (Enter 시 기존 값 유지)
             System.out.println("수정할 정보를 입력하세요 (변경하지 않으려면 Enter 입력)");
 
             System.out.print("새로운 이름 (" + existingUser.getName() + "): ");
